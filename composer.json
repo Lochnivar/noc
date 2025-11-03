@@ -1,0 +1,23 @@
+{
+    "name": "kovacorp/noc",
+    "description": "A rebuild of the Kovacorp NOC page",
+    "autoload": {
+        "psr-4": {
+            "Kovacorp\\Noc\\": "app/"
+        }
+    },
+    "require": {
+        "components/jquery": "3.6.*",
+        "components/jqueryui": "1.12.0.1",
+        "composer/composer": "2.3.*",
+        "illuminate/database":"8.83.7",
+        "phpmailer/phpmailer": "dev-master"
+    },
+    "authors": [
+        {
+            "name": "Michael Lockwood",
+            "email": "mlockwood@kovacorp.com"
+        }
+    ],
+    "minimum-stability": "dev"
+}

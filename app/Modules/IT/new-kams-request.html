@@ -1,0 +1,145 @@
+<html>
+
+
+
+
+<head>
+
+</head>
+
+<body>
+    <div class="rendered-form">
+        <div class="formbuilder-text form-group field-clientname">
+            <label for="clientname" class="formbuilder-text-label">Client Name<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="The name of the client per CRM">?</span></label>
+            <input type="text" class="form-control" name="clientname" access="false" id="clientname"
+                title="The name of the client per CRM" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-crmID">
+            <label for="crmID" class="formbuilder-text-label">CRM ID<span class="formbuilder-required">*</span><span
+                    class="tooltip-element" tooltip="ID of the client from CRM">?</span></label>
+            <input type="text" class="form-control" name="crmID" access="false" id="crmID"
+                title="ID of the client from CRM" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-bmcIP">
+            <label for="bmcIP" class="formbuilder-text-label">IP Address BMC<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="Client allocated address for the BMC console">?</span></label>
+            <input type="text" class="form-control" name="bmcIP" access="false" id="bmcIP"
+                title="Client allocated address for the BMC console" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-bmcPass">
+            <label for="bmcPass" class="formbuilder-text-label">BMC Password<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="Password found on back of physical server">?</span></label>
+            <input type="text" class="form-control" name="bmcPass" access="false" id="bmcPass"
+                title="Password found on back of physical server" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-vmIP">
+            <label for="vmIP" class="formbuilder-text-label">VM IP<span class="formbuilder-required">*</span><span
+                    class="tooltip-element"
+                    tooltip="Client assigned IP address for the ProxMox/XCP-ng host">?</span></label>
+            <input type="text" class="form-control" name="vmIP" access="false" id="vmIP"
+                title="Client assigned IP address for the ProxMox/XCP-ng host" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-kamsIP">
+            <label for="kamsIP" class="formbuilder-text-label">KAMS IP<span class="formbuilder-required">*</span><span
+                    class="tooltip-element" tooltip="Client assigned address for the KAMS VM">?</span></label>
+            <input type="text" class="form-control" name="kamsIP" access="false" id="kamsIP"
+                title="Client assigned address for the KAMS VM" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-winIP">
+            <label for="winIP" class="formbuilder-text-label">Windows IP<span class="formbuilder-required">*</span><span
+                    class="tooltip-element" tooltip="Client assigned IP for Windows VM">?</span></label>
+            <input type="text" class="form-control" name="winIP" access="false" id="winIP"
+                title="Client assigned IP for Windows VM" required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-dgIP">
+            <label for="dgIP" class="formbuilder-text-label">Default Gateway<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="IP Address for the Default Gateway out of client network">?</span></label>
+            <input type="text" class="form-control" name="dgIP" access="false" id="dgIP"
+                title="IP Address for the Default Gateway out of client network" required="required"
+                aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-smIP">
+            <label for="smIP" class="formbuilder-text-label">Subnet Mask<span class="tooltip-element"
+                    tooltip="Subnet Mask :  Otherwise assumed to be 255.255.255.0 or /24">?</span></label>
+            <input type="text" placeholder="255.255.255.0  or /24" class="form-control" name="smIP" access="false"
+                id="smIP" title="Subnet Mask :  Otherwise assumed to be 255.255.255.0 or /24">
+        </div>
+        <div class="formbuilder-text form-group field-dnsIPs">
+            <label for="dnsIPs" class="formbuilder-text-label">DNS Servers<span class="tooltip-element"
+                    tooltip="Doman Name Service Servers if provided by client will use 8.8.8.8/8.8.4.4 (Google DNS) if not provided">?</span></label>
+            <input type="text" placeholder="8.8.8.8/8.8.4.4" class="form-control" name="dnsIPs" access="false"
+                id="dnsIPs"
+                title="Doman Name Service Servers if provided by client will use 8.8.8.8/8.8.4.4 (Google DNS) if not provided">
+        </div>
+        <div class="formbuilder-text form-group field-monID">
+            <label for="monID" class="formbuilder-text-label">Monitoring ID<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="Monitoring ID to be used to track client in servers (Format XXXXX-YY) Five digit client code Two digit state abbreviation">?</span></label>
+            <input type="text" placeholder="ex. ACPD-NJ or GalPD-NJ" class="form-control" name="monID" access="false"
+                id="monID"
+                title="Monitoring ID to be used to track client in servers (Format XXXXX-YY) Five digit client code Two digit state abbreviation"
+                required="required" aria-required="true">
+        </div>
+        <div class="formbuilder-text form-group field-stageIP">
+            <label for="stageIP" class="formbuilder-text-label">Staging IP<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="Temporary IP assigned while equipment is in lab for setup">?</span></label>
+            <input type="text" class="form-control" name="stageIP" access="false" id="stageIP"
+                title="Temporary IP assigned while equipment is in lab for setup" required="required"
+                aria-required="true">
+        </div>
+        <div class="formbuilder-file form-group field-alertSoundFile">
+            <label for="alertSoundFile" class="formbuilder-file-label">KAMS Sound File<span
+                    class="formbuilder-required">*</span><span class="tooltip-element"
+                    tooltip="Sound file to be played when techs are called.">?</span></label>
+            <input type="file" class="form-control" name="alertSoundFile" access="false" multiple="false"
+                id="alertSoundFile" title="Sound file to be played when techs are called." required="required"
+                aria-required="true">
+        </div>
+    </div>
+    <div class="rendered-form">
+        <div class="formbuilder-checkbox-group form-group field-thirdpartymodules">
+            <label for="thirdpartymodules" class="formbuilder-checkbox-group-label">KAMS Third Party Monitors
+                <br>
+            </label>
+            <div class="checkbox-group">
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-0" value="motoAstro" type="checkbox">
+                    <label for="thirdpartymodules-0">Motorola Astro P25</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-1" value="motoVesta" type="checkbox">
+                    <label for="thirdpartymodules-1">Motorola Vesta CDR</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-2" value="zetron" type="checkbox">
+                    <label for="thirdpartymodules-2">Zetron</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-3" value="harris" type="checkbox">
+                    <label for="thirdpartymodules-3">Harris P25</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-4" value="verint" type="checkbox">
+                    <label for="thirdpartymodules-4">Verint</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-5" value="motoAvaya" type="checkbox">
+                    <label for="thirdpartymodules-5">Motorola/Avaya</label>
+                </div>
+                <div class="formbuilder-checkbox">
+                    <input name="thirdpartymodules[]" access="false" id="thirdpartymodules-6" value="intrado" type="checkbox">
+                    <label for="thirdpartymodules-6">Intrado</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

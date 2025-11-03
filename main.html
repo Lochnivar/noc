@@ -1,0 +1,313 @@
+<html>
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="../bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <link href="app/Bones/css/admin-panel.css" rel="stylesheet">
+
+    <script src="vendor/components/jquery/jquery.min.js"></script>
+    <script src="vendor/components/jqueryui/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="app/Bones/js/jquery.popupoverlay.js"></script>
+    <script type="text/javascript" src="app/Bones/js/onoff/js/jquery-1.11.2.min.js"></script>
+    <script type="text/javascript" src="app/Bones/js/onoff/js/on-off-switch.js"></script>
+    <script type="text/javascript" src="app/Bones/js/onoff/js/on-off-switch-onload.js"></script>
+    <link rel="stylesheet" type="text/css" href="app/Bones/js/onoff/css/on-off-switch.css" />
+    <link rel="stylesheet" type="text/css" href="app/Bones/css/modal.css" />
+
+    <script src='https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js'
+        integrity='sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl'
+        crossorigin='anonymous'></script>
+
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css'
+        integrity='sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm' crossorigin='anonymous'>
+
+    <script>
+        $(document).ready(function () {
+            bindButtons();
+
+        }).ajaxComplete(function (event, xhr, settings) {
+
+            bindButtons();
+
+        });
+
+        $(document).on({
+            ajaxStart: function () {
+
+                $("body").addClass("loading");
+            },
+            ajaxStop: function () {
+                $("body").removeClass("loading");
+            }
+        });
+
+        function getSites(mod, site) {
+            var sitesfetch = "sitesall" + mod;
+            $.post("app/dispatch.php", {
+                site: site,
+                mod: sitesfetch
+            }, function (data) {
+
+                $("#sitesdropdown").html(data);
+            });
+
+        }
+
+        function bindButtons() {
+
+            $('#openLogin').off("click").on('click', function () {
+                $("#openLogin").hide();
+                $.post("app/dispatch.php", {
+                    mod: "auth",
+                    site: "fetchForm"
+                }, function (data) {
+                    $("#datadisplay").hide();
+                    $('#admin-buttons').html(data);
+                });
+            });
+
+
+            $('.techrow').off("click").on('click', function () {
+                var mod = $(this).attr("mod");
+                var site = $(this).attr("site");
+                var techID = $(this).attr('techid');
+
+                $.post("app/dispatch.php", {
+                    mod: mod,
+                    site: site,
+                    techID: techID
+                }, function (data) {
+                    $("#datadisplay").html(data);
+                });
+            });
+
+            $(".btn-mute").off("click").on('click', function (event) {
+                event.preventDefault();
+                var mute = $(this).attr('mute');
+                var mod = "siteMute";
+                var site = $("#siteselector option:selected").val()
+
+                $.post("./app/dispatch.php", {
+                    mod: mod,
+                    site: site,
+                    clicked: "yes"
+                }, function (data) {
+                    $("#siteMute").html(data);
+                });
+
+
+            });
+
+            $(".btn-primary").off("click").on("click", function () {
+
+                var mod = $(this).attr("mod");
+                var site = $(this).attr("site");
+
+                $.post("app/dispatch.php", {
+                    site: site,
+                    mod: mod
+                }, function (data) {
+                    $("#datadisplay").html(data);
+
+                });
+                getSites(mod, site);
+            });
+
+            $("#sendTechChanges").off("click").on("click", function (event) {
+                event.preventDefault();
+                sendTechChanges();
+            });
+
+            $("#keansphonessubmit").off("click").on("click", function (event) {
+                event.preventDefault();
+                sendKeansPhones();
+                $(this).off();
+            });
+
+
+
+            $("#siteselector").off("change").on("change", function () {
+                var mod = $(this).attr('mod');
+                var site = $("#siteselector option:selected").val()
+                $.post("app/dispatch.php", {
+                    site: site,
+                    mod: mod
+                }, function (data) {
+
+                    $("#datadisplay").html(data);
+                });
+            });
+
+            $(".recordingform").off("change").on("change", function () {
+                var mod = $(this).attr('mod');
+                var site = $(this).attr('site');
+                var tech = $(this).val();
+                var weekID = $(this).attr('weekid');
+                var role = $(this).attr('role');
+
+                $.post("app/dispatch.php", {
+                    mod: mod,
+                    site: site,
+                    tech: tech,
+                    weekID: weekID,
+                    role: role
+                },
+                    function (data) {
+
+                    }
+                );
+
+            });
+
+            $(".keansgeneral").off("change").on("change", function () {
+                var mod = $(this).attr('mod');
+                var site = $(this).attr('site');
+                var tech = $(this).val();
+                var weekID = $(this).attr('weekid');
+                var role = $(this).attr('role');
+
+                $.post("app/dispatch.php", {
+                    mod: mod,
+                    site: site,
+                    tech: tech,
+                    weekID: weekID,
+                    role: role
+                },
+                    function (data) {
+
+                    }
+                );
+
+            });
+            $("#sendLogin").off("click").on('click', function () {
+
+                var username = $("#username").val();
+                var password = $("#password").val();
+
+                $.post("app/dispatch.php", {
+                    mod: "auth",
+                    site: "login",
+                    username: username,
+                    password: password
+                },
+                    function (data) {
+                        $("#admin-buttons").html(data);
+                        $("#datadisplay").show();
+
+                    });
+            });
+        }
+
+        function sendTechChanges() {
+            var payload = [];
+            var key, value, techid;
+
+            techid = $("#sendTechChanges").attr('techid');
+
+            $.post("app/dispatch.php", {
+                mod: "techadmin",
+                site: "techsubmit",
+                techid: techid,
+                user: $('#user').val(),
+                email: $('#email').val(),
+                phone_extension: $('#phone_extension').val(),
+                cell_phone: $('#cell_phone').val(),
+                ldap: $('#ldap').val(),
+                recording_on_call: $('#recording_on_call').prop("checked"),
+                kams_on_call: $('#kams_on_call').prop("checked"),
+                keans_on_call: $('#keans_on_call').prop("checked"),
+                sms_enabled: $('#sms_enabled').prop("checked")
+            }, function (data) {
+                $.post("app/dispatch.php", {
+                    site: 'fetchForm',
+                    mod: 'techadmin'
+                }, function (data) {
+                    $("#datadisplay").html(data);
+
+                });
+            });
+        }
+
+        function sendKeansPhones() {
+            var payload = [];
+            var key, value;
+            $("#keansphonesform").find(':input').each(function (data) {
+                value = this.value;
+                key = this.id;
+                payload[key] = value;
+            });
+
+            $.post("app/dispatch.php", {
+                mod: "keansphones",
+                site: "submitkeansphones",
+                retry_time: payload['retry_time'],
+                primary_times: payload['primary_times'],
+                wait_time_primary: payload['wait_time_primary'],
+                secondary_times: payload['secondary_times'],
+                wait_time_secondary: payload['wait_time_secondary'],
+                third_times: payload['third_times'],
+                wait_time_third: payload['wait_time_third'],
+                manager_times: payload['manager_times'],
+                recording_file: payload['recording_file'],
+                selName: payload['selSite'],
+                primary_call: payload['primary_call'],
+                secondary_call: payload['secondary_call'],
+                third_call: payload['third_call'],
+                supervisor_call: payload['supervisor_call']
+            },
+                function (data) {
+                    //  console.log(data);
+                });
+        }
+    </script>
+
+    <title>KOVA NOC Page</title>
+</head>
+
+<body style="margin:4px">
+    <div id="popup-content"></div>
+    <center>
+        <div>
+            <!-- <button type='button' mod="keanscalllog" site="all" class='btn btn-primary btn-lg' style='color:white'>KEANS
+                Call
+		Logs</button> -->
+            <button type='button' mod="kamsissues" site="all" class='btn btn-primary btn-lg' style='color:white'>KAMS
+                Entries</button>
+            <button type='button' mod="keansissues" site="all" class='btn btn-primary btn-lg' style='color:white'>KEANS
+                Entries</button>
+            <button type='button' mod="combined" site="all" class='btn btn-primary btn-lg' style='color:white'>
+                RECORDING Entries</button>
+            <button type='button' mod="kamssites" site="all" class='btn btn-primary btn-lg' style='color:white'>KAMS
+                Sites</button>
+            <button type='button' mod="keanssites" site="all" class='btn btn-primary btn-lg' style='color:white'>KEANS
+                Sites</button>
+        </div>
+        <br />
+        <button type='button' id="openLogin" mod="auth" site="fetchForm" class='btn btn-secondary btn-tiny'
+            style='color:white'>Admin Login</button>
+        </div><br />
+        <div id="admin-buttons">
+
+
+        </div>
+        <div id="sitesdropdown"></div>
+
+    </center>
+
+    <hr>
+
+    <center>
+        <div id="datadisplay"></div>
+    </center>
+    <div class="modal">
+        <!-- Place at bottom of page -->
+    </div>
+</body>
+
+
+</html>

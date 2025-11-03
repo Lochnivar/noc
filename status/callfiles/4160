@@ -1,0 +1,8 @@
+Channel: local/s@call-playback-tablets
+Set: ENDPOINT=4160
+Set: ENDPOINTNAME=Radio Adaptor
+Context: alert-playback-tablets
+Extension: s
+
+
+

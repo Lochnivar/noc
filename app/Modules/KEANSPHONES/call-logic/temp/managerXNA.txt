@@ -1,0 +1,5 @@
+Channel: Local/7138@dial-cell
+Set: AIRPORT=XNA
+Set: RECORDING=xna-issue
+Context: KEANS-IVR
+Extension: s

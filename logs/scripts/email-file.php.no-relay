@@ -1,0 +1,31 @@
+<?php
+
+date_default_timezone_set('America/Denver');
+
+//$year = date("Y");
+//$month = date("md");
+
+
+$CallFile = $_POST["file"];
+$EmailAddress = $_POST["email"];
+$Password  = $_POST["password"];
+
+if($Password == 'aspenMail'){
+system("/usr/bin/mail -r keans-alert@aspen-keans.com -s 'Aspen KEANS Alert ${CallFile}' -a  ${CallFile}  ${EmailAddress}   <<<  'Keans Alert Recording'");
+	echo "<br>";
+	echo "<br>";
+	echo "<hr>";
+	echo "<center><h1>Sent the Recording to ".$EmailAddress.", Now returning to Logs Page.</h1></center>";
+	echo "<hr>";
+header("Refresh:5; url=./../index.php", true, 303);
+
+}else{
+	echo "<br>";
+	echo "<br>";
+	echo "<hr>";
+	echo "<center><h1>Sorry, That is the wrong Password. Please Try Again or contact your System Administrator.</h1></center>";
+	echo "<hr>";
+	header("Refresh:5; url=./../index.php", true, 303);
+}
+
+?>

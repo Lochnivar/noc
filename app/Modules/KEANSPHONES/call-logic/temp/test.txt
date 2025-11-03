@@ -1,0 +1,6 @@
+Channel: Local/7182@dial-cell
+Set: AIRPORT=IAD
+Set: RECORDING=iad-issue
+Context: KEANS-IVR
+Extension: s
+

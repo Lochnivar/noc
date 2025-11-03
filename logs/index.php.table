@@ -1,0 +1,120 @@
+<?php
+include  '/var/www/html/logs/php-mysql/connection-asterisk.php';
+include '/usr/src/KEANS-SETTINGS.php';
+
+date_default_timezone_set($TimeZone);
+
+$Logs = "select * from alerts  ORDER BY id DESC LIMIT 1 ";
+$TypeLogs = mysqli_query($link, $Logs);
+$Typerow = mysqli_fetch_array($TypeLogs); 
+
+$SystemType = $Typerow['ring_type'];
+
+?>
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags 
+	<META HTTP-EQUIV="refresh" CONTENT="300">
+	-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<style>
+	.oneThird {
+		  width: 33%;
+		  float: left;
+		  }
+		 .oneThird img {width: 100%;}
+		 .oneThird p {padding: 3px;}
+	</style>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/bootstrap-4.0.0-dist/css/bootstrap.min.css">
+	<script type="text/javascript" src="./css/jquery-3.3.1.min.js"></script>
+
+	<script>
+	$( function() {
+    $( "#datepicker" ).datepicker();
+	} );
+
+
+        (function($)
+{
+    $(document).ready(function()
+    {
+        $.ajaxSetup(
+        {
+            cache: true,
+            beforeSend: function() {
+                $('#content').show();
+                $('#loading').hide();
+            },
+            complete: function() {
+                $('#loading').hide();
+                $('#content').show();
+            },
+            success: function() {
+                $('#loading').hide();
+                $('#content').show();
+            }
+        });
+
+        var $container = $("#content");
+        $container.load("asterisk-check-ajax.php");
+        var refreshId = setInterval(function()
+
+        {
+            $container.load('asterisk-check-ajax.php');
+        }, 5000);
+    });
+
+})(jQuery);
+
+	
+	</script>
+    <title>KEANS Logs</title>
+  </head>
+  <body style="background-color:#D8D8D8;">
+  <div>
+<!-- Hide the Nav so you cant see Status Page
+  <ul class="nav nav-pills nav-justified">
+	<li class="active"><a href="../logs/index.php"><h3 style="margin:10px;background-color:#372E76;color:white;border-style:solid;padding:5px;border-radius:7px;font-family:Bedrock">System Logs<h3></a></li>
+    <li><a href="../status/index.php"><h3 style="margin:10px;background-color:#372E76;color:white;border-style:solid;padding:5px;border-radius:7px;font-family:Bedrock">System Status<h3></a></li>
+  </ul>
+</div>
+<hr>
+-->
+	<div class="form-group oneThird" style="width:25%;margin:25px">
+		<img src=<?php echo $logoName; ?>  style="width:300px;height:100px;float:left">
+	<br>
+	 
+	</div>
+	<div class="form-group oneThird" style="width:25%;margin:25px">
+		<img src="keans-logo.png" style="width:299px;height:100px;float:left">
+	</div>
+
+
+		
+	 <form action="../logs/searched.php" method="get">
+        <div class="form-group oneThird" style="width:25%;margin:25px">
+                 <label >Start Date</label>
+                 <input type="date" name="startday" max="3000-12-31"
+                                min="1000-01-01" class="form-control">
+        </div>
+        <div class="form-group oneThird" style="width:25%;margin:25px">
+                 <label >End Date</label>
+                 <input type="date" name="endday" min="1000-01-01"
+                                max="3000-12-31" class="form-control">
+                                <br>
+                <center><input type="submit" value="Submit Search Dates"></center>
+        </div>
+
+	<br>
+     <div id="content" style="margin-top:50px">
+        </div>
+	
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <link rel="stylesheet" href="./css/bootstrap-4.0.0-dist/css/bootstrap.min.css">
+	<script type="text/javascript" src="./css/jquery-3.3.1.min.js"></script>
+  </body>
+</html>

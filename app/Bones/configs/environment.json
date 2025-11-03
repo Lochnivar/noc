@@ -1,0 +1,95 @@
+{
+    "keans": {
+        "database": {
+            "host": "localhost",
+            "username": "keans",
+            "password": "keans7906",
+            "db": "KEANS"
+        }
+    },
+    "keans-issues": {
+        "database": {
+            "host": "localhost",
+            "username": "KAMS",
+            "password": "KAMS7906",
+            "db": "KEANS-Issues"
+        }
+    },
+    "kams": {
+        "database": {
+            "host": "localhost",
+            "username": "KAMS",
+            "password": "keans7906",
+            "db": "KAMS"
+        }
+    },
+    "kams-issues": {
+        "database": {
+            "host": "localhost",
+            "username": "KAMS",
+            "password": "KAMS7906",
+            "db": "KAMS-Issues"
+        }
+    },
+    "kova-techs": {
+        "database": {
+            "host": "localhost",
+            "username": "kova-monitor-chi",
+            "password": "K0v@M0n7906%",
+            "db": "KOVA_TECHS"
+        }
+    },
+    "keans-phone-support": {
+        "database": {
+            "host": "localhost",
+            "username": "kova-monitor-chi",
+            "password": "K0v@M0n7906%",
+            "db": "KEANS_PHONE_SUPPORT"
+        }
+    },
+    "pbxlink": {
+        "database": {
+            "host": "192.168.100.55",
+            "username": "kova-monitor-chi",
+            "password": "K0v@M0n7906%",
+            "db": "asterisk"
+        }
+    },
+    "pa-keans": {
+        "database": {
+            "host": "192.168.100.51",
+            "username": "noc-monitor",
+            "password": "NOC7906",
+            "db": "KEANS"
+        }
+    },
+    "pa-kams": {
+        "database": {
+            "host": "192.168.100.51",
+            "username": "noc-monitor",
+            "password": "NOC7906",
+            "db": "KAMS"
+        }
+    },
+    "recording": {
+        "database": {
+            "host": "localhost",
+            "username": "kova-monitor-chi",
+            "password": "K0v@M0n7906%",
+            "db": "RECORDING"
+        }
+    },
+    "auth": {
+        "database": {
+            "host": "localhost",
+            "username": "keans",
+            "password": "keans7906",
+            "db": "auth"
+        }
+    },
+    "ldap":{
+        "host": "172.16.1.90",
+        "port": 389,
+        "domainName": "kovacorp"
+    }
+}
